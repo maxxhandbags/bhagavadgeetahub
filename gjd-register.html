@@ -24,52 +24,56 @@ button:disabled{opacity:.6}
 #ok h2{color:var(--ac)}
 a{color:var(--ac);font-weight:700}
 .hp{position:absolute;left:-9999px}
+.lang{display:flex;gap:8px;justify-content:center;margin:4px 0 6px}
+.lang button{width:auto;margin:0;padding:8px 20px;font:800 16px system-ui,sans-serif;background:#fff;border:2px solid #f4a6c6;color:var(--ink)}
+.lang button.on{background:linear-gradient(135deg,#ffd23f,#ff9a1f);border-color:#ff9a1f;color:#3b1200}
 </style></head><body>
-<div class="top"><div style="font-size:30px">&#2384;</div><h1>Gurudev Janmotsav 2027</h1><p>20&ndash;23 March 2027 &middot; Geeta Dham, Tinwari, Jodhpur</p><p>Delegate registration</p></div>
+<div class="top"><div style="font-size:30px">&#2384;</div><h1 data-hi="गुरुदेव जन्मोत्सव 2027">Gurudev Janmotsav 2027</h1><p data-hi="20&ndash;23 मार्च 2027 &middot; गीता धाम, तिंवरी, जोधपुर">20&ndash;23 March 2027 &middot; Geeta Dham, Tinwari, Jodhpur</p><p data-hi="प्रतिनिधि पंजीकरण">Delegate registration</p></div>
 <main>
+<div class="lang"><button type="button" id="l-en" class="on">English</button><button type="button" id="l-hi">हिन्दी</button></div>
 <form id="f" novalidate>
-<div class="note">Please fill this form to request registration. Your details are emailed to the organisers. Fees and payment details are listed below the form.</div>
-<label>Full name *</label><input id="name" autocomplete="name">
-<div class="row"><div><label>Email *</label><input id="email" type="email" autocomplete="email"></div>
-<div><label>WhatsApp (with country code) *</label><input id="wa" type="tel" placeholder="+91 ..."></div></div>
-<div class="row"><div><label>City</label><input id="city"></div><div><label>Country</label><input id="country"></div></div>
-<label>Residential address *</label><textarea id="addr" placeholder="Apartment No. / Building Name&#10;Street Name&#10;Town / City&#10;Postal PIN code&#10;State"></textarea>
-<label>Geeta Ashram / group (if any)</label><input id="ashram">
-<div class="row"><div><label>Number of delegates *</label><input id="count" type="number" min="1" max="50" value="1"></div>
-<div><label>Accommodation *</label><select id="lodge">
-<option value="">-- Please choose --</option>
-<option>Guest House Super, 2 persons (INR 7,000)</option>
-<option>Guest House Premium, 3 persons (INR 4,500)</option>
-<option>Guest House Standard, 4+ persons (INR 3,500)</option>
-<option>Pragya Bhawan Room (INR 2,000)</option>
-<option>Pragya Bhawan Dormitory (INR 1,000)</option>
-<option>Gurukul School Dormitory (INR 700)</option>
-<option>Per Day Delegate - no accommodation, attendance only (INR 500)</option>
-<option>I will arrange my own stay</option></select></div></div>
-<p class="sm">Rates are per delegate for the entire period of stay.</p>
-<label>Names of all delegates</label><textarea id="names" placeholder="One name per line"></textarea>
-<label>Proof of identity * (required for every member, including yourself)</label>
-<p class="sm" style="margin:0 0 4px">Only Aadhaar or Passport is accepted. Format: Name - Document Type - Document Number</p>
-<textarea id="idp" placeholder="e.g. Shri Krishna - Passport - XXXXXXXXX&#10;Radha - Aadhaar - XXXXXXXXXXXX"></textarea>
-<div class="row"><div><label>Arrival date and time</label><input id="arr" placeholder="e.g. 20 March, 7:30 am"></div>
-<div><label>Train name / flight</label><input id="train"></div></div>
-<label>Departure date and time</label><input id="dep">
-<label>Arrival pick-up required? *</label>
-<select id="pick"><option value="">-- Please choose --</option><option>Yes</option><option>No</option></select>
-<p class="sm" style="margin:4px 0 0">If yes, please fill in the arrival date, time and train / flight above.</p>
-<label>Need ground-floor room (senior citizen or differently abled)?</label>
-<select id="gf"><option>No</option><option>Yes</option></select>
-<label>Other requests</label><textarea id="msg"></textarea>
-<label>Have you remitted the donation for conference and accommodation registration? *</label>
-<p class="sm" style="margin:0 0 4px">To Geeta Dham Trust, A/c 352702010009725, Union Bank of India, Delhi Cantt. Branch, New Delhi 110010, IFSC UBIN0535273.</p>
-<select id="paid"><option value="">-- Please choose --</option><option>Yes</option><option>No, will pay soon</option><option>No, will pay at venue</option></select>
+<div class="note" data-hi="पंजीकरण के लिए कृपया यह फ़ॉर्म भरें। आपका विवरण आयोजकों को ईमेल से भेजा जाएगा। शुल्क और भुगतान का विवरण फ़ॉर्म के नीचे दिया गया है।">Please fill this form to request registration. Your details are emailed to the organisers. Fees and payment details are listed below the form.</div>
+<label data-hi="पूरा नाम *">Full name *</label><input id="name" autocomplete="name">
+<div class="row"><div><label data-hi="ईमेल *">Email *</label><input id="email" type="email" autocomplete="email"></div>
+<div><label data-hi="व्हाट्सऐप (देश कोड सहित) *">WhatsApp (with country code) *</label><input id="wa" type="tel" placeholder="+91 ..."></div></div>
+<div class="row"><div><label data-hi="शहर">City</label><input id="city"></div><div><label data-hi="देश">Country</label><input id="country"></div></div>
+<label data-hi="निवास का पता *">Residential address *</label><textarea id="addr" placeholder="Apartment No. / Building Name&#10;Street Name&#10;Town / City&#10;Postal PIN code&#10;State" data-hi-ph="मकान नं. / भवन का नाम&#10;गली / सड़क&#10;कस्बा / शहर&#10;पिन कोड&#10;राज्य"></textarea>
+<label data-hi="गीता आश्रम / समूह (यदि कोई हो)">Geeta Ashram / group (if any)</label><input id="ashram">
+<div class="row"><div><label data-hi="प्रतिनिधियों की संख्या *">Number of delegates *</label><input id="count" type="number" min="1" max="50" value="1"></div>
+<div><label data-hi="आवास *">Accommodation *</label><select id="lodge">
+<option value="" data-hi="-- कृपया चुनें --">-- Please choose --</option>
+<option value="Guest House Super, 2 persons (INR 7,000)" data-hi="गेस्ट हाउस सुपर, 2 व्यक्ति (₹7,000)">Guest House Super, 2 persons (INR 7,000)</option>
+<option value="Guest House Premium, 3 persons (INR 4,500)" data-hi="गेस्ट हाउस प्रीमियम, 3 व्यक्ति (₹4,500)">Guest House Premium, 3 persons (INR 4,500)</option>
+<option value="Guest House Standard, 4+ persons (INR 3,500)" data-hi="गेस्ट हाउस स्टैंडर्ड, 4+ व्यक्ति (₹3,500)">Guest House Standard, 4+ persons (INR 3,500)</option>
+<option value="Pragya Bhawan Room (INR 2,000)" data-hi="प्रज्ञा भवन कमरा (₹2,000)">Pragya Bhawan Room (INR 2,000)</option>
+<option value="Pragya Bhawan Dormitory (INR 1,000)" data-hi="प्रज्ञा भवन डॉरमेट्री (₹1,000)">Pragya Bhawan Dormitory (INR 1,000)</option>
+<option value="Gurukul School Dormitory (INR 700)" data-hi="गुरुकुल स्कूल डॉरमेट्री (₹700)">Gurukul School Dormitory (INR 700)</option>
+<option value="Per Day Delegate - no accommodation, attendance only (INR 500)" data-hi="प्रतिदिन प्रतिनिधि - आवास नहीं, केवल उपस्थिति (₹500)">Per Day Delegate - no accommodation, attendance only (INR 500)</option>
+<option value="I will arrange my own stay" data-hi="मैं अपने ठहरने की व्यवस्था स्वयं करूँगा">I will arrange my own stay</option></select></div></div>
+<p class="sm" data-hi="दरें प्रति प्रतिनिधि, पूरे ठहरने की अवधि के लिए हैं।">Rates are per delegate for the entire period of stay.</p>
+<label data-hi="सभी प्रतिनिधियों के नाम">Names of all delegates</label><textarea id="names" placeholder="One name per line" data-hi-ph="हर पंक्ति में एक नाम"></textarea>
+<label data-hi="पहचान प्रमाण * (आप सहित हर सदस्य के लिए आवश्यक)">Proof of identity * (required for every member, including yourself)</label>
+<p class="sm" style="margin:0 0 4px" data-hi="केवल आधार या पासपोर्ट मान्य है। प्रारूप: नाम - दस्तावेज़ का प्रकार - दस्तावेज़ संख्या">Only Aadhaar or Passport is accepted. Format: Name - Document Type - Document Number</p>
+<textarea id="idp" placeholder="e.g. Shri Krishna - Passport - XXXXXXXXX&#10;Radha - Aadhaar - XXXXXXXXXXXX" data-hi-ph="उदा. श्री कृष्ण - पासपोर्ट - XXXXXXXXX&#10;राधा - आधार - XXXXXXXXXXXX"></textarea>
+<div class="row"><div><label data-hi="आगमन की तारीख और समय">Arrival date and time</label><input id="arr" placeholder="e.g. 20 March, 7:30 am" data-hi-ph="उदा. 20 मार्च, सुबह 7:30"></div>
+<div><label data-hi="ट्रेन का नाम / फ्लाइट">Train name / flight</label><input id="train"></div></div>
+<label data-hi="प्रस्थान की तारीख और समय">Departure date and time</label><input id="dep">
+<label data-hi="क्या आगमन पर पिक-अप चाहिए? *">Arrival pick-up required? *</label>
+<select id="pick"><option value="" data-hi="-- कृपया चुनें --">-- Please choose --</option><option value="Yes" data-hi="हाँ">Yes</option><option value="No" data-hi="नहीं">No</option></select>
+<p class="sm" style="margin:4px 0 0" data-hi="यदि हाँ, तो कृपया ऊपर आगमन की तारीख, समय और ट्रेन / फ्लाइट भरें।">If yes, please fill in the arrival date, time and train / flight above.</p>
+<label data-hi="क्या भूतल (ग्राउंड फ्लोर) का कमरा चाहिए (वरिष्ठ नागरिक या दिव्यांग)?">Need ground-floor room (senior citizen or differently abled)?</label>
+<select id="gf"><option value="No" data-hi="नहीं">No</option><option value="Yes" data-hi="हाँ">Yes</option></select>
+<label data-hi="अन्य अनुरोध">Other requests</label><textarea id="msg"></textarea>
+<label data-hi="क्या आपने सम्मेलन और आवास पंजीकरण के लिए दान राशि जमा कर दी है? *">Have you remitted the donation for conference and accommodation registration? *</label>
+<p class="sm" style="margin:0 0 4px" data-hi="गीता धाम ट्रस्ट, खाता सं. 352702010009725, यूनियन बैंक ऑफ इंडिया, दिल्ली कैंट शाखा, नई दिल्ली 110010, IFSC UBIN0535273.">To Geeta Dham Trust, A/c 352702010009725, Union Bank of India, Delhi Cantt. Branch, New Delhi 110010, IFSC UBIN0535273.</p>
+<select id="paid"><option value="" data-hi="-- कृपया चुनें --">-- Please choose --</option><option value="Yes" data-hi="हाँ">Yes</option><option value="No, will pay soon" data-hi="नहीं, जल्द भुगतान करूँगा">No, will pay soon</option><option value="No, will pay at venue" data-hi="नहीं, स्थल पर भुगतान करूँगा">No, will pay at venue</option></select>
 <input class="hp" id="hp" tabindex="-1" autocomplete="off">
 <div id="err"></div>
-<button id="go" type="submit">&#128591; Submit registration</button>
+<button id="go" type="submit" data-hi="&#128591; पंजीकरण भेजें">&#128591; Submit registration</button>
 </form>
-<div id="ok"><h2>&#128591; Thank you!</h2><p>Your registration request has been sent. Please keep a screenshot of this page. The organisers will contact you. Jai Shri Krishna, Jai Gurudev!</p><p><a href="/">Back to Bhagavad Geeta Hub</a></p></div>
-<div class="note"><strong>Payment (RTGS/NEFT, rupees only):</strong> Geeta Dham Trust, Union Bank of India, Delhi Cantt. Branch, New Delhi 110010, A/c 352702010009725, IFS Code UBIN0535273.<br>Rooms are allotted first come, first served. Guest House Super rooms must be booked before 31 January 2027. Free shuttle bus from Jodhpur Railway Station on 20 and 21 March. Please confirm amounts with the Hindi/English Guru Prasad December 2026 issue or the organisers.<br>Questions: Sh. Pramod Kumar +91 9871656428 / 9958545353; <a href="mailto:gjdgd2027@gmail.com">gjdgd2027@gmail.com</a>.</div>
-<p class="sm"><a href="guruprasad-2026-12.html">Full details in Guru Prasad, December 2026</a> &middot; <a href="/">Home</a></p>
+<div id="ok"><h2 data-hi="&#128591; धन्यवाद!">&#128591; Thank you!</h2><p data-hi="आपका पंजीकरण अनुरोध भेज दिया गया है। कृपया इस पेज का स्क्रीनशॉट रख लें। आयोजक आपसे संपर्क करेंगे। जय श्री कृष्ण, जय गुरुदेव!">Your registration request has been sent. Please keep a screenshot of this page. The organisers will contact you. Jai Shri Krishna, Jai Gurudev!</p><p><a href="/" data-hi="भगवद् गीता हब पर वापस जाएँ">Back to Bhagavad Geeta Hub</a></p></div>
+<div class="note" data-hi="<strong>भुगतान (RTGS/NEFT, केवल रुपये में):</strong> गीता धाम ट्रस्ट, यूनियन बैंक ऑफ इंडिया, दिल्ली कैंट शाखा, नई दिल्ली 110010, खाता सं. 352702010009725, IFS कोड UBIN0535273।<br>कमरे ‘पहले आओ, पहले पाओ’ के आधार पर दिए जाते हैं। गेस्ट हाउस सुपर के कमरे 31 जनवरी 2027 से पहले बुक करने होंगे। 20 और 21 मार्च को जोधपुर रेलवे स्टेशन से निःशुल्क शटल बस। कृपया राशि की पुष्टि हिंदी/अंग्रेज़ी गुरु प्रसाद दिसंबर 2026 अंक या आयोजकों से करें।<br>प्रश्न: श्री प्रमोद कुमार +91 9871656428 / 9958545353; <a href=&quot;mailto:gjdgd2027@gmail.com&quot;>gjdgd2027@gmail.com</a>।"><strong>Payment (RTGS/NEFT, rupees only):</strong> Geeta Dham Trust, Union Bank of India, Delhi Cantt. Branch, New Delhi 110010, A/c 352702010009725, IFS Code UBIN0535273.<br>Rooms are allotted first come, first served. Guest House Super rooms must be booked before 31 January 2027. Free shuttle bus from Jodhpur Railway Station on 20 and 21 March. Please confirm amounts with the Hindi/English Guru Prasad December 2026 issue or the organisers.<br>Questions: Sh. Pramod Kumar +91 9871656428 / 9958545353; <a href="mailto:gjdgd2027@gmail.com">gjdgd2027@gmail.com</a>.</div>
+<p class="sm"><a href="guruprasad-2026-12.html" data-hi="पूरा विवरण: गुरु प्रसाद, दिसंबर 2026">Full details in Guru Prasad, December 2026</a> &middot; <a href="/" data-hi="होम">Home</a></p>
 </main>
 <script>
 (function(){
@@ -77,25 +81,38 @@ var EP="https://api.web3forms.com/submit";
 /* Responses go only to gjdgd2027@gmail.com (Web3Forms key). */
 var KEYS=["bdb1b879-2230-4d2f-9fe2-0bd1aaad55d0"];
 function $(i){return document.getElementById(i)}
+var LANG="en",HI={"Please enter your name.": "कृपया अपना नाम लिखें।", "Please check your email address.": "कृपया अपना ईमेल पता जाँचें।", "Please include the country code in your WhatsApp number.": "कृपया व्हाट्सऐप नंबर में देश कोड (जैसे +91) लिखें।", "Please enter your residential address.": "कृपया अपने निवास का पता लिखें।", "Please choose accommodation.": "कृपया आवास चुनें।", "Please enter proof of identity for every member.": "कृपया हर सदस्य का पहचान प्रमाण लिखें।", "Please say if you need arrival pick-up.": "कृपया बताएँ कि आगमन पर पिक-अप चाहिए या नहीं।", "Please choose your payment status.": "कृपया भुगतान की स्थिति चुनें।", "Sending...": "भेजा जा रहा है...", "Could not send. Please try again, or email gjdgd2027@gmail.com directly.": "भेजा नहीं जा सका। कृपया फिर से प्रयास करें, या सीधे gjdgd2027@gmail.com पर ईमेल करें।"};
+function T(t){return LANG=="hi"&&HI[t]||t}
+function setLang(l){LANG=l;
+ [].forEach.call(document.querySelectorAll("[data-hi]"),function(el){if(el.dataset.en==null)el.dataset.en=el.innerHTML;el.innerHTML=l=="hi"?el.dataset.hi:el.dataset.en});
+ [].forEach.call(document.querySelectorAll("[data-hi-ph]"),function(el){if(el.dataset.enPh==null)el.dataset.enPh=el.placeholder;el.placeholder=l=="hi"?el.dataset.hiPh:el.dataset.enPh});
+ document.documentElement.lang=l;
+ document.getElementById("l-en").className=l=="en"?"on":"";document.getElementById("l-hi").className=l=="hi"?"on":"";
+ try{localStorage.setItem("gjdLang",l)}catch(e){}}
+document.getElementById("l-en").onclick=function(){setLang("en")};
+document.getElementById("l-hi").onclick=function(){setLang("hi")};
+var q=/[?&]lang=(hi|en)/.exec(location.search),saved=null;try{saved=localStorage.getItem("gjdLang")}catch(e){}
+if(q)setLang(q[1]);else if(saved=="hi")setLang("hi");
+
 $("f").onsubmit=function(ev){ev.preventDefault();
  if($("hp").value)return;
  var n=$("name").value.trim(),e=$("email").value.trim(),w=$("wa").value.trim(),d=w.replace(/\D/g,""),er=$("err");
- if(!n){er.textContent="Please enter your name.";return}
- if(!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(e)){er.textContent="Please check your email address.";return}
- if(d.length<7||d.length>15){er.textContent="Please include the country code in your WhatsApp number.";return}
- if(!$("addr").value.trim()){er.textContent="Please enter your residential address.";return}
- if(!$("lodge").value){er.textContent="Please choose accommodation.";return}
- if(!$("idp").value.trim()){er.textContent="Please enter proof of identity for every member.";return}
- if(!$("pick").value){er.textContent="Please say if you need arrival pick-up.";return}
- if(!$("paid").value){er.textContent="Please choose your payment status.";return}
- er.textContent="Sending...";$("go").disabled=true;
- var base={"Name":n,"Email":e,"WhatsApp":w,"City":$("city").value,"Country":$("country").value,"Residential address":$("addr").value,"Ashram / group":$("ashram").value,"Number of delegates":$("count").value,"Accommodation":$("lodge").value,"Delegate names":$("names").value,"Proof of identity":$("idp").value,"Arrival":$("arr").value,"Train / flight":$("train").value,"Departure":$("dep").value,"Arrival pick-up":$("pick").value,"Ground-floor room":$("gf").value,"Other requests":$("msg").value,"Payment status":$("paid").value,subject:"GJD 2027 Registration: "+n+" ("+$("count").value+")",from_name:"Bhagavad Geeta Hub",replyto:e};
+ if(!n){er.textContent=T("Please enter your name.");return}
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(e)){er.textContent=T("Please check your email address.");return}
+ if(d.length<7||d.length>15){er.textContent=T("Please include the country code in your WhatsApp number.");return}
+ if(!$("addr").value.trim()){er.textContent=T("Please enter your residential address.");return}
+ if(!$("lodge").value){er.textContent=T("Please choose accommodation.");return}
+ if(!$("idp").value.trim()){er.textContent=T("Please enter proof of identity for every member.");return}
+ if(!$("pick").value){er.textContent=T("Please say if you need arrival pick-up.");return}
+ if(!$("paid").value){er.textContent=T("Please choose your payment status.");return}
+ er.textContent=T("Sending...");$("go").disabled=true;
+ var base={"Name":n,"Email":e,"WhatsApp":w,"City":$("city").value,"Country":$("country").value,"Residential address":$("addr").value,"Ashram / group":$("ashram").value,"Number of delegates":$("count").value,"Accommodation":$("lodge").value,"Delegate names":$("names").value,"Proof of identity":$("idp").value,"Arrival":$("arr").value,"Train / flight":$("train").value,"Departure":$("dep").value,"Arrival pick-up":$("pick").value,"Ground-floor room":$("gf").value,"Other requests":$("msg").value,"Payment status":$("paid").value,"Form language":LANG=="hi"?"Hindi":"English",subject:"GJD 2027 Registration: "+n+" ("+$("count").value+")",from_name:"Bhagavad Geeta Hub",replyto:e};
  var ks=KEYS.filter(Boolean);
  Promise.all(ks.map(function(k){var d={};for(var x in base)d[x]=base[x];d.access_key=k;
   return fetch(EP,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(d)}).then(function(r){return r.json()}).then(function(j){return j&&j.success})}))
  .then(function(r){if(!r.some(Boolean))throw 0;
   $("f").style.display="none";$("ok").style.display="block";window.scrollTo(0,0)
- }).catch(function(){er.textContent="Could not send. Please try again, or email gjdgd2027@gmail.com directly.";$("go").disabled=false});
+ }).catch(function(){er.textContent=T("Could not send. Please try again, or email gjdgd2027@gmail.com directly.");$("go").disabled=false});
 };
 })();
 </script>
