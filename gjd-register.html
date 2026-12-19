@@ -24,13 +24,14 @@ button:disabled{opacity:.6}
 #ok h2{color:var(--ac)}
 a{color:var(--ac);font-weight:700}
 .hp{position:absolute;left:-9999px}
-.lang{display:flex;gap:8px;justify-content:center;margin:4px 0 6px}
-.lang button{width:auto;margin:0;padding:8px 20px;font:800 16px system-ui,sans-serif;background:#fff;border:2px solid #f4a6c6;color:var(--ink)}
+.top .reg{font-size:17px;color:#fff;margin-top:8px}
+.lang{display:flex;gap:10px;justify-content:center;margin:12px 0 2px}
+.lang button{width:auto;margin:0;padding:10px 22px;font:800 16px system-ui,sans-serif;background:#fff;border:2px solid #f4a6c6;color:var(--ink)}
 .lang button.on{background:linear-gradient(135deg,#ffd23f,#ff9a1f);border-color:#ff9a1f;color:#3b1200}
 </style></head><body>
-<div class="top"><div style="font-size:30px">&#2384;</div><h1 data-hi="गुरुदेव जन्मोत्सव 2027">Gurudev Janmotsav 2027</h1><p data-hi="20&ndash;23 मार्च 2027 &middot; गीता धाम, तिंवरी, जोधपुर">20&ndash;23 March 2027 &middot; Geeta Dham, Tinwari, Jodhpur</p><p data-hi="प्रतिनिधि पंजीकरण">Delegate registration</p></div>
+<div class="top"><div style="font-size:30px">&#2384;</div><h1 data-hi="गुरुदेव जन्मोत्सव 2027">Gurudev Janmotsav 2027</h1><p data-hi="20&ndash;23 मार्च 2027 &middot; गीता धाम, तिंवरी, जोधपुर">20&ndash;23 March 2027 &middot; Geeta Dham, Tinwari, Jodhpur</p><p class="reg">Delegate registration &middot; प्रतिनिधि पंजीकरण</p>
+<div class="lang"><button type="button" id="l-en" class="on">English form</button><button type="button" id="l-hi">हिन्दी फ़ॉर्म</button></div></div>
 <main>
-<div class="lang"><button type="button" id="l-en" class="on">English</button><button type="button" id="l-hi">हिन्दी</button></div>
 <form id="f" novalidate>
 <div class="note" data-hi="पंजीकरण के लिए कृपया यह फ़ॉर्म भरें। आपका विवरण आयोजकों को ईमेल से भेजा जाएगा। शुल्क और भुगतान का विवरण फ़ॉर्म के नीचे दिया गया है।">Please fill this form to request registration. Your details are emailed to the organisers. Fees and payment details are listed below the form.</div>
 <label data-hi="पूरा नाम *">Full name *</label><input id="name" autocomplete="name">
