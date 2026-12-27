@@ -132,6 +132,9 @@ footer a{color:var(--ac2);font-weight:800}
         <div id="rmj-err2" style="color:#c0182f;font-weight:700;font-size:14px;margin-top:8px"></div>
       </div>
       <div id="rmj-ok"><h4 data-hi="धन्यवाद! जय गुरुदेव">Thank you! Jai Gurudev</h4><p data-hi="आपका अनुभव भेज दिया गया है।">Your experience has been sent.</p></div>
+      <div id="rmj-share" style="text-align:center;margin-top:12px;font-size:14px"><span data-hi="यह फ़ॉर्म अपने परिवार और मित्रों के साथ साझा करें:">Share this form with family and friends:</span><br>
+        <a id="rmj-wa-share" target="_blank" rel="noopener" style="display:inline-block;margin:8px 4px 0;padding:10px 18px;border-radius:99px;background:#25d366;color:#fff;font-weight:800;text-decoration:none">WhatsApp</a>
+        <button type="button" id="rmj-copy" style="margin:8px 4px 0;padding:10px 18px;border-radius:99px;border:2px solid #f4a6c6;background:#fff;color:#4a2c3d;font:800 14px system-ui,sans-serif;cursor:pointer" data-hi="लिंक कॉपी करें / साझा करें">Copy / Share link</button></div>
     </div>
     <script>
     (function(){
@@ -144,6 +147,12 @@ footer a{color:var(--ac2);font-weight:800}
       [].forEach.call(box.querySelectorAll("[data-hi-ph]"),function(e){if(e.dataset.enPh==null)e.dataset.enPh=e.placeholder;e.placeholder=l=="hi"?e.dataset.hiPh:e.dataset.enPh});
       box.lang=l;$("rmj-msg").lang=l;$("rmj-name").lang=l;$("rmj-city").lang=l;$("rmj-en").className=l=="en"?"on":"";$("rmj-hi").className=l=="hi"?"on":"";}
      $("rmj-en").onclick=function(){set("en")};$("rmj-hi").onclick=function(){set("hi")};
+     function link(){return "https://bhagavadgeetahub.org/"+(L=="hi"?"memories-hi":"memories")}
+     function msg(){return L=="hi"?"जय गुरुदेव 🙏 परम पूज्य श्री 108 स्वामी हरिहर जी महाराज के साथ अपना अनुभव गुरुदेव जन्मोत्सव 2027 के लिए यहाँ लिखें (हिन्दी या अंग्रेज़ी): "+link():"Jai Gurudev 🙏 Write your experience with HH Shree 108 Swami Harihar Ji Maharaj for Gurudev Janmotsav 2027 here (English or Hindi): "+link()}
+     $("rmj-wa-share").onclick=function(){this.href="https://wa.me/?text="+encodeURIComponent(msg())};
+     $("rmj-copy").onclick=function(){var t=msg(),btn=this;
+      if(navigator.share){navigator.share({text:t}).catch(function(){});return}
+      try{navigator.clipboard.writeText(t).then(function(){btn.textContent=L=="hi"?"कॉपी हो गया ✓":"Copied ✓"})}catch(e){prompt("",t)}};
      if(location.hash=="#memories-hi"){set("hi");setTimeout(function(){document.getElementById("memories").scrollIntoView()},300)}
      var D=null;
      $("rmj-f").onsubmit=function(ev){ev.preventDefault();if($("rmj-hp").checked)return;
