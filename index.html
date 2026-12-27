@@ -109,7 +109,7 @@ footer a{color:var(--ac2);font-weight:800}
   <p class="sub">Tap any flyer to open it full size · English | हिन्दी</p>
 
   <!-- 1. Remembering Maharaj Ji -->
-  <div class="item">
+  <div class="item" id="memories" style="scroll-margin-top:70px">
     <span class="tag">NEW</span>
     <h3>Remembering Maharaj Ji — Share Your Memories</h3>
     <p class="note">Devotees are invited to send their memories of Gurudev for a special booklet to be released at Gurudev Janma Divas, March 2027.</p>
@@ -179,6 +179,7 @@ footer a{color:var(--ac2);font-weight:800}
       [].forEach.call(box.querySelectorAll("[data-hi-ph]"),function(e){if(e.dataset.enPh==null)e.dataset.enPh=e.placeholder;e.placeholder=l=="hi"?e.dataset.hiPh:e.dataset.enPh});
       box.lang=l;$("rmj-msg").lang=l;$("rmj-name").lang=l;$("rmj-city").lang=l;$("rmj-en").className=l=="en"?"on":"";$("rmj-hi").className=l=="hi"?"on":"";}
      $("rmj-en").onclick=function(){set("en")};$("rmj-hi").onclick=function(){set("hi")};
+     if(location.hash=="#memories-hi"){set("hi");setTimeout(function(){document.getElementById("memories").scrollIntoView()},300)}
      var D=null;
      $("rmj-f").onsubmit=function(ev){ev.preventDefault();if($("rmj-hp").checked)return;
       var n=$("rmj-name").value.trim(),e=$("rmj-email").value.trim(),m=$("rmj-msg").value.trim(),er=$("rmj-err");
