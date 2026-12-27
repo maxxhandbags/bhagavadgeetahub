@@ -131,7 +131,11 @@ footer a{color:var(--ac2);font-weight:800}
         <div class="row" style="margin-top:4px"><button type="button" class="go" id="rmj-edit" style="background:#fff;border:2px solid #f4a6c6" data-hi="सुधारें">Edit</button><button type="button" class="go" id="rmj-send" data-hi="ठीक है, भेजें">Looks good, Send</button></div>
         <div id="rmj-err2" style="color:#c0182f;font-weight:700;font-size:14px;margin-top:8px"></div>
       </div>
-      <div id="rmj-ok"><h4 data-hi="धन्यवाद! जय गुरुदेव">Thank you! Jai Gurudev</h4><p data-hi="आपका अनुभव भेज दिया गया है।">Your experience has been sent.</p></div>
+      <div id="rmj-ok"><h4 data-hi="धन्यवाद! जय गुरुदेव">Thank you! Jai Gurudev</h4><p data-hi="आपका अनुभव भेज दिया गया है। नीचे आप इसे पढ़, प्रिंट या डाउनलोड कर सकते हैं।">Your experience has been sent. You can read, print or download it below.</p>
+        <div id="rmj-mine1"></div>
+        <button type="button" id="rmj-again" style="display:inline-block;margin:6px 3px 0;padding:10px 16px;border-radius:99px;border:2px solid #f4a6c6;background:#fff;color:#4a2c3d;font:800 14px system-ui,sans-serif;cursor:pointer" data-hi="एक और अनुभव लिखें">Write another</button></div>
+      <p style="text-align:center;margin:10px 0 0"><a href="#" id="rmj-mylink" style="display:none;font-size:14px" data-hi="मेरे भेजे गए अनुभव देखें / प्रिंट करें">View / print my sent memories</a></p>
+      <div id="rmj-mine" style="display:none"></div>
       <div id="rmj-share" style="text-align:center;margin-top:12px;font-size:14px"><span data-hi="यह फ़ॉर्म अपने परिवार और मित्रों के साथ साझा करें:">Share this form with family and friends:</span><br>
         <a id="rmj-wa-share" target="_blank" rel="noopener" style="display:inline-block;margin:8px 4px 0;padding:10px 18px;border-radius:99px;background:#25d366;color:#fff;font-weight:800;text-decoration:none">WhatsApp</a>
         <button type="button" id="rmj-copy" style="margin:8px 4px 0;padding:10px 18px;border-radius:99px;border:2px solid #f4a6c6;background:#fff;color:#4a2c3d;font:800 14px system-ui,sans-serif;cursor:pointer" data-hi="लिंक कॉपी करें / साझा करें">Copy / Share link</button></div>
@@ -147,6 +151,25 @@ footer a{color:var(--ac2);font-weight:800}
       [].forEach.call(box.querySelectorAll("[data-hi-ph]"),function(e){if(e.dataset.enPh==null)e.dataset.enPh=e.placeholder;e.placeholder=l=="hi"?e.dataset.hiPh:e.dataset.enPh});
       box.lang=l;$("rmj-msg").lang=l;$("rmj-name").lang=l;$("rmj-city").lang=l;$("rmj-en").className=l=="en"?"on":"";$("rmj-hi").className=l=="hi"?"on":"";}
      $("rmj-en").onclick=function(){set("en")};$("rmj-hi").onclick=function(){set("hi")};
+     var KEYP="rmjPosts";
+     function getP(){try{return JSON.parse(localStorage.getItem(KEYP)||"[]")}catch(e){return[]}}
+     function saveP(x){try{var a=getP();a.unshift(x);localStorage.setItem(KEYP,JSON.stringify(a.slice(0,20)))}catch(e){}}
+     function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+     function txt(x){return "Remembering Maharaj Ji\n\n"+x.name+(x.city?", "+x.city:"")+"\n"+x.date+"\n\n"+x.msg+"\n"}
+     function card(x,i){var B='display:inline-block;margin:6px 3px 0;padding:10px 16px;border-radius:99px;border:2px solid #f4a6c6;background:#fff;color:#4a2c3d;font:800 14px system-ui,sans-serif;cursor:pointer';
+      return '<div style="background:#fff;border:2px solid #f4a6c6;border-radius:12px;padding:12px;margin:10px 0;text-align:left"><div style="font-weight:800">'+esc(x.name)+(x.city?', '+esc(x.city):'')+'</div><div style="font-size:13px;color:#7d6272">'+esc(x.date)+'</div><div style="white-space:pre-wrap;margin-top:8px">'+esc(x.msg)+'</div>'+
+       '<div style="text-align:center"><button type="button" style="'+B+'" data-pr="'+i+'">'+(L=="hi"?"प्रिंट / PDF":"Print / Save PDF")+'</button><button type="button" style="'+B+'" data-dl="'+i+'">'+(L=="hi"?"डाउनलोड करें":"Download")+'</button></div></div>'}
+     function pr(x){var w=window.open("","_blank");if(!w){window.print();return}
+      w.document.write('<!DOCTYPE html><html><head><meta charset="utf-8"><title>Remembering Maharaj Ji</title><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="font:17px/1.7 Georgia,serif;color:#222;max-width:680px;margin:30px auto;padding:0 18px"><div style="text-align:center;font-size:28px">&#2384;</div><h2 style="text-align:center;color:#8a3b12;margin:4px 0 18px">Remembering Maharaj Ji</h2><p><b>'+esc(x.name)+'</b>'+(x.city?', '+esc(x.city):'')+'<br><span style="color:#666;font-size:14px">'+esc(x.date)+'</span></p><div style="white-space:pre-wrap">'+esc(x.msg)+'</div><p style="text-align:center;color:#8a3b12;margin-top:30px">Jai Gurudev &middot; bhagavadgeetahub.org</p></body></html>');
+      w.document.close();w.focus();setTimeout(function(){w.print()},400)}
+     function dl(x){var a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+txt(x)],{type:"text/plain;charset=utf-8"}));a.download="Remembering_Maharaj_Ji_"+x.name.replace(/[^\w\u0900-\u097F]+/g,"_")+".txt";document.body.appendChild(a);a.click();a.remove()}
+     function wire(el,list){el.onclick=function(ev){var t=ev.target,i;if((i=t.getAttribute("data-pr"))!=null)pr(list[+i]);else if((i=t.getAttribute("data-dl"))!=null)dl(list[+i])}}
+     function showLink(){$("rmj-mylink").style.display=getP().length?"inline":"none"}
+     $("rmj-mylink").onclick=function(ev){ev.preventDefault();var m=$("rmj-mine"),a=getP();
+      if(m.style.display=="block"){m.style.display="none";return}
+      m.innerHTML='<p style="font-size:13px;color:#7d6272;text-align:center;margin:8px 0 0">'+(L=="hi"?"ये प्रतियाँ केवल इसी फ़ोन/कंप्यूटर पर सहेजी गई हैं।":"These copies are saved only on this phone or computer.")+'</p>'+a.map(card).join("");wire(m,a);m.style.display="block"};
+     $("rmj-again").onclick=function(){$("rmj-ok").style.display="none";$("rmj-msg").value="";$("rmj-f").style.display="block";$("rmj-send").disabled=false;$("rmj-err2").textContent=""};
+     showLink();
      function link(){return "https://bhagavadgeetahub.org/"+(L=="hi"?"memories-hi":"memories")}
      function msg(){return L=="hi"?"जय गुरुदेव 🙏 परम पूज्य श्री 108 स्वामी हरिहर जी महाराज के साथ अपना अनुभव गुरुदेव जन्मोत्सव 2027 के लिए यहाँ लिखें (हिन्दी या अंग्रेज़ी): "+link():"Jai Gurudev 🙏 Write your experience with HH Shree 108 Swami Harihar Ji Maharaj for Gurudev Janmotsav 2027 here (English or Hindi): "+link()}
      $("rmj-wa-share").onclick=function(){this.href="https://wa.me/?text="+encodeURIComponent(msg())};
@@ -170,7 +193,7 @@ footer a{color:var(--ac2);font-weight:800}
      $("rmj-edit").onclick=function(){$("rmj-rev").style.display="none";$("rmj-f").style.display="block";$("rmj-msg").focus()};
      $("rmj-send").onclick=function(){var er=$("rmj-err2");er.textContent=T("Sending...");$("rmj-send").disabled=true;
       fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(D)})
-      .then(function(r){return r.json()}).then(function(j){if(!j||!j.success)throw 0;$("rmj-rev").style.display="none";$("rmj-ok").style.display="block"})
+      .then(function(r){return r.json()}).then(function(j){if(!j||!j.success)throw 0;var x={name:D["Name"],city:D["City / Country"],msg:D["Experience"],date:new Date().toLocaleDateString(L=="hi"?"hi-IN":"en-GB",{day:"numeric",month:"long",year:"numeric"})};saveP(x);$("rmj-mine1").innerHTML=card(x,0);wire($("rmj-mine1"),[x]);showLink();$("rmj-rev").style.display="none";$("rmj-ok").style.display="block"})
       .catch(function(){er.textContent=T("Could not send. Please try again, or email gjdgd2027@gmail.com directly.");$("rmj-send").disabled=false});
      };
     })();
