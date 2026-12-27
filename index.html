@@ -110,15 +110,96 @@ footer a{color:var(--ac2);font-weight:800}
 
   <!-- 1. Remembering Maharaj Ji -->
   <div class="item">
-    <span class="tag">NEW · Deadline 20 Dec 2026</span>
+    <span class="tag">NEW</span>
     <h3>Remembering Maharaj Ji — Share Your Memories</h3>
     <p class="note">Devotees are invited to send their memories of Gurudev for a special booklet to be released at Gurudev Janma Divas, March 2027.</p>
     <div class="deadline">
-      <strong>SUBMISSION DEADLINE: 20 DECEMBER 2026</strong>
-      <span>Send your memories to:</span>
-      <span>Email: <a href="mailto:presidentgd@gagdhqtrs.in">presidentgd@gagdhqtrs.in</a></span>
+      <span>Write your memories in the form below, or email them to: <a href="mailto:gjdgd2027@gmail.com">gjdgd2027@gmail.com</a></span>
       <span>WhatsApp: <a href="https://wa.me/919552023332" style="white-space:nowrap">+91 95520 23332</a></span>
     </div>
+    <!-- Remembering Maharaj Ji: memory form (emails go to gjdgd2027@gmail.com via Web3Forms) -->
+    <style>
+    #rmj{background:#fffaf5;border:2px solid #f4a6c6;border-radius:16px;padding:16px;margin:14px 0;font:16px/1.5 system-ui,sans-serif;color:#4a2c3d}
+    #rmj h4{margin:0 0 4px;font:800 1.15rem Georgia,serif;color:#b4457a}
+    #rmj p{margin:0 0 8px;font-size:.95rem}
+    #rmj .lang{display:flex;gap:8px;margin:8px 0}
+    #rmj .lang button{flex:1;padding:9px;border:2px solid #f4a6c6;border-radius:99px;background:#fff;color:#4a2c3d;font:800 15px system-ui,sans-serif;cursor:pointer}
+    #rmj .lang button.on{background:linear-gradient(135deg,#ffd23f,#ff9a1f);border-color:#ff9a1f;color:#3b1200}
+    #rmj label{display:block;font-weight:800;font-size:14px;margin:10px 0 3px}
+    #rmj input,#rmj textarea{width:100%;box-sizing:border-box;font:16px system-ui,sans-serif;padding:11px;border:2px solid #f4a6c6;border-radius:12px;background:#fff;color:#4a2c3d}
+    #rmj textarea{min-height:180px}
+    #rmj .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    #rmj .ck{display:flex;gap:8px;align-items:flex-start;font-weight:400;font-size:14px}
+    #rmj .ck input{width:auto;margin-top:4px}
+    #rmj .go{width:100%;margin-top:14px;padding:14px;border:0;border-radius:99px;background:linear-gradient(135deg,#ffd23f,#ff9a1f);color:#3b1200;font:800 17px system-ui,sans-serif;cursor:pointer}
+    #rmj .go:disabled{opacity:.6}
+    #rmj-err{color:#c0182f;font-weight:700;font-size:14px;margin-top:8px;min-height:18px}
+    #rmj-ok{display:none;text-align:center;padding:18px 6px}
+    #rmj .hp{position:absolute;left:-9999px}
+    @media(max-width:600px){#rmj .row{grid-template-columns:1fr}}
+    </style>
+    <div id="rmj">
+      <h4 data-hi="महाराज जी के साथ अपना अनुभव लिखें">Write Your Experience with Maharaj Ji</h4>
+      <p data-hi="आपके अनुभव गुरुदेव जन्मोत्सव (मार्च 2027) में प्रस्तुत किए जाएँगे और स्मारिका पुस्तिका में प्रकाशित किए जा सकते हैं। आप हिन्दी या अंग्रेज़ी में लिख सकते हैं।">Your experiences will be presented during Gurudev Janmotsav (March 2027) and may be published in a booklet. You can write in English or Hindi.</p>
+      <div class="lang"><button type="button" id="rmj-en" class="on">English</button><button type="button" id="rmj-hi">हिन्दी</button></div>
+      <form id="rmj-f" novalidate>
+        <input type="checkbox" id="rmj-hp" class="hp" tabindex="-1" autocomplete="off">
+        <label for="rmj-name" data-hi="आपका नाम *">Your name *</label>
+        <input id="rmj-name" autocomplete="name" spellcheck="true">
+        <div class="row">
+          <div><label for="rmj-city" data-hi="शहर / देश">City / Country</label><input id="rmj-city" spellcheck="true"></div>
+          <div><label for="rmj-wa" data-hi="फ़ोन / व्हाट्सऐप">Phone / WhatsApp</label><input id="rmj-wa" type="tel" autocomplete="tel"></div>
+        </div>
+        <label for="rmj-email" data-hi="ईमेल *">Email *</label>
+        <input id="rmj-email" type="email" autocomplete="email">
+        <label for="rmj-msg" data-hi="महाराज जी के साथ आपका अनुभव *">Your experience with Maharaj Ji *</label>
+        <textarea id="rmj-msg" spellcheck="true" autocorrect="on" autocapitalize="sentences" data-hi-ph="यहाँ लिखें..." placeholder="Write here..."></textarea>
+        <label class="ck"><input type="checkbox" id="rmj-ok-pub" checked> <span data-hi="मैं अपने अनुभव को जन्मोत्सव में प्रस्तुत करने और पुस्तिका में प्रकाशित करने की अनुमति देता/देती हूँ।">I give permission for my experience to be presented at the Janmotsav and published in the booklet.</span></label>
+        <p style="font-size:13px;color:#7d6272;margin:8px 0 0" data-hi="लिखते समय गलत वर्तनी वाले शब्दों के नीचे लाल रेखा दिखेगी; सुधार के लिए उस शब्द पर टैप करें। भेजने से पहले आप अपना पूरा अनुभव एक बार फिर पढ़ सकेंगे।">Misspelled words are underlined in red as you type; tap a word to correct it. Before sending, you will see your full experience once more to check it.</p>
+        <button type="submit" class="go" id="rmj-go" data-hi="जाँचें और भेजें">Check &amp; Send</button>
+        <div id="rmj-err" role="alert"></div>
+      </form>
+      <div id="rmj-rev" style="display:none">
+        <h4 data-hi="भेजने से पहले कृपया जाँच लें">Please check before sending</h4>
+        <p data-hi="कृपया अपना अनुभव ध्यान से पढ़ें। कोई गलती हो तो &quot;सुधारें&quot; दबाएँ।">Please read your experience carefully. If anything needs correcting, tap "Edit".</p>
+        <div id="rmj-show" style="white-space:pre-wrap;background:#fff;border:2px solid #f4a6c6;border-radius:12px;padding:12px;font-size:16px;max-height:420px;overflow:auto"></div>
+        <div class="row" style="margin-top:4px"><button type="button" class="go" id="rmj-edit" style="background:#fff;border:2px solid #f4a6c6" data-hi="सुधारें">Edit</button><button type="button" class="go" id="rmj-send" data-hi="ठीक है, भेजें">Looks good, Send</button></div>
+        <div id="rmj-err2" style="color:#c0182f;font-weight:700;font-size:14px;margin-top:8px"></div>
+      </div>
+      <div id="rmj-ok"><h4 data-hi="धन्यवाद! जय गुरुदेव">Thank you! Jai Gurudev</h4><p data-hi="आपका अनुभव भेज दिया गया है।">Your experience has been sent.</p></div>
+    </div>
+    <script>
+    (function(){
+     var KEY="bdb1b879-2230-4d2f-9fe2-0bd1aaad55d0",L="en",box=document.getElementById("rmj");
+     function $(i){return document.getElementById(i)}
+     var HI={"Please enter your name.":"कृपया अपना नाम लिखें।","Please check your email address.":"कृपया अपना ईमेल पता जाँचें।","Please write your experience.":"कृपया अपना अनुभव लिखें।","Sending...":"भेजा जा रहा है...","Could not send. Please try again, or email gjdgd2027@gmail.com directly.":"भेजा नहीं जा सका। कृपया फिर से प्रयास करें, या सीधे gjdgd2027@gmail.com पर ईमेल करें।"};
+     function T(t){return L=="hi"&&HI[t]||t}
+     function set(l){L=l;
+      [].forEach.call(box.querySelectorAll("[data-hi]"),function(e){if(e.dataset.en==null)e.dataset.en=e.innerHTML;e.innerHTML=l=="hi"?e.dataset.hi:e.dataset.en});
+      [].forEach.call(box.querySelectorAll("[data-hi-ph]"),function(e){if(e.dataset.enPh==null)e.dataset.enPh=e.placeholder;e.placeholder=l=="hi"?e.dataset.hiPh:e.dataset.enPh});
+      box.lang=l;$("rmj-msg").lang=l;$("rmj-name").lang=l;$("rmj-city").lang=l;$("rmj-en").className=l=="en"?"on":"";$("rmj-hi").className=l=="hi"?"on":"";}
+     $("rmj-en").onclick=function(){set("en")};$("rmj-hi").onclick=function(){set("hi")};
+     var D=null;
+     $("rmj-f").onsubmit=function(ev){ev.preventDefault();if($("rmj-hp").checked)return;
+      var n=$("rmj-name").value.trim(),e=$("rmj-email").value.trim(),m=$("rmj-msg").value.trim(),er=$("rmj-err");
+      if(!n){er.textContent=T("Please enter your name.");return}
+      if(!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(e)){er.textContent=T("Please check your email address.");return}
+      if(!m){er.textContent=T("Please write your experience.");return}
+      er.textContent="";
+      D={access_key:KEY,subject:"Remembering Maharaj Ji: "+n,from_name:"Bhagavad Geeta Hub",replyto:e,
+       "Name":n,"City / Country":$("rmj-city").value.trim(),"Phone / WhatsApp":$("rmj-wa").value.trim(),"Email":e,
+       "Experience":m,"Permission to present and publish":$("rmj-ok-pub").checked?"Yes":"No","Form language":L=="hi"?"Hindi":"English"};
+      $("rmj-show").textContent=n+($("rmj-city").value.trim()?", "+$("rmj-city").value.trim():"")+"\n\n"+m;
+      $("rmj-f").style.display="none";$("rmj-rev").style.display="block";box.scrollIntoView({behavior:"smooth"});
+     };
+     $("rmj-edit").onclick=function(){$("rmj-rev").style.display="none";$("rmj-f").style.display="block";$("rmj-msg").focus()};
+     $("rmj-send").onclick=function(){var er=$("rmj-err2");er.textContent=T("Sending...");$("rmj-send").disabled=true;
+      fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(D)})
+      .then(function(r){return r.json()}).then(function(j){if(!j||!j.success)throw 0;$("rmj-rev").style.display="none";$("rmj-ok").style.display="block"})
+      .catch(function(){er.textContent=T("Could not send. Please try again, or email gjdgd2027@gmail.com directly.");$("rmj-send").disabled=false});
+     };
+    })();
+    </script>
     <div class="pair">
       <figure><figcaption>ENGLISH</figcaption>
         <a href="bgh-news-nov21-remembering-p1-en.jpg" target="_blank" rel="noopener"><img src="bgh-news-nov21-remembering-p1-en.jpg" width="1040" height="1687" loading="lazy" alt="Remembering Maharaj Ji, page 1 (English)"></a>
