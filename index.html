@@ -126,8 +126,9 @@ footer a{color:var(--ac2);font-weight:800}
       </form>
       <div id="rmj-rev" style="display:none">
         <h4 data-hi="भेजने से पहले कृपया जाँच लें">Please check before sending</h4>
-        <p data-hi="कृपया अपना अनुभव ध्यान से पढ़ें। कोई गलती हो तो &quot;सुधारें&quot; दबाएँ।">Please read your experience carefully. If anything needs correcting, tap "Edit".</p>
+        <p data-hi="कृपया अपना अनुभव ध्यान से पढ़ें। कोई गलती हो तो &quot;सुधारें&quot; दबाएँ। आप अपने लिए इसकी प्रति प्रिंट, डाउनलोड या ईमेल भी कर सकते हैं।">Please read your experience carefully. If anything needs correcting, tap "Edit". You can also print, download or email a copy for yourself.</p>
         <div id="rmj-show" style="white-space:pre-wrap;background:#fff;border:2px solid #f4a6c6;border-radius:12px;padding:12px;font-size:16px;max-height:420px;overflow:auto"></div>
+        <div id="rmj-revbtns" style="text-align:center;margin-top:6px"></div>
         <div class="row" style="margin-top:4px"><button type="button" class="go" id="rmj-edit" style="background:#fff;border:2px solid #f4a6c6" data-hi="सुधारें">Edit</button><button type="button" class="go" id="rmj-send" data-hi="ठीक है, भेजें">Looks good, Send</button></div>
         <div id="rmj-err2" style="color:#c0182f;font-weight:700;font-size:14px;margin-top:8px"></div>
       </div>
@@ -193,6 +194,9 @@ footer a{color:var(--ac2);font-weight:800}
        "Name":n,"City / Country":$("rmj-city").value.trim(),"Phone / WhatsApp":$("rmj-wa").value.trim(),"Email":e,
        "Experience":m,"Permission to present and publish":$("rmj-ok-pub").checked?"Yes":"No","Form language":L=="hi"?"Hindi":"English"};
       $("rmj-show").textContent=n+($("rmj-city").value.trim()?", "+$("rmj-city").value.trim():"")+"\n\n"+m;
+      var rx={name:n,city:$("rmj-city").value.trim(),msg:m,date:new Date().toLocaleDateString(L=="hi"?"hi-IN":"en-GB",{day:"numeric",month:"long",year:"numeric"})},RB='display:inline-block;margin:6px 3px 0;padding:10px 16px;border-radius:99px;border:2px solid #f4a6c6;background:#fff;color:#4a2c3d;font:800 14px system-ui,sans-serif;cursor:pointer';
+      $("rmj-revbtns").innerHTML='<button type="button" style="'+RB+'" data-pr="0">'+(L=="hi"?"प्रिंट / PDF":"Print / Save PDF")+'</button><button type="button" style="'+RB+'" data-dl="0">'+(L=="hi"?"डाउनलोड करें":"Download")+'</button><button type="button" style="'+RB+'" data-em="0">'+(L=="hi"?"ईमेल करें":"Email")+'</button><div data-emnote="0" style="display:none;font-size:13px;color:#7d6272;margin-top:6px"></div>';
+      wire($("rmj-revbtns"),[rx]);
       $("rmj-f").style.display="none";$("rmj-rev").style.display="block";box.scrollIntoView({behavior:"smooth"});
      };
      $("rmj-edit").onclick=function(){$("rmj-rev").style.display="none";$("rmj-f").style.display="block";$("rmj-msg").focus()};
